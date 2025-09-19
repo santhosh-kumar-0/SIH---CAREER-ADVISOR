@@ -1,0 +1,121 @@
+{
+  "career_data": [
+    {
+      "title": "Data Scientist",
+      "description": "Analyze and interpret complex data to help organizations make better decisions.",
+      "required_skills": ["Python", "R", "SQL", "Machine Learning", "Statistics", "Data Visualization"],
+      "average_salary": "$120,000",
+      "growth_outlook": "Much faster than average (31% growth)",
+      "interests": ["Technology", "Analytics", "Mathematics", "Research"],
+      "skills": ["Python", "Statistics", "Machine Learning", "Data Visualization"],
+      "education": "Bachelor's in Computer Science, Statistics, or related field"
+    },
+    {
+      "title": "Software Developer",
+      "description": "Create applications and systems that run on computers and other devices.",
+      "required_skills": ["Programming", "Algorithms", "Data Structures", "Testing", "Debugging"],
+      "average_salary": "$110,000",
+      "growth_outlook": "Much faster than average (22% growth)",
+      "interests": ["Technology", "Problem Solving", "Creativity", "Innovation"],
+      "skills": ["Programming", "Algorithms", "Software Design", "Testing"],
+      "education": "Bachelor's in Computer Science or Software Engineering"
+    },
+    {
+      "title": "UX Designer",
+      "description": "Create satisfying and compelling experiences for users of a product.",
+      "required_skills": ["User Research", "Wireframing", "Prototyping", "UI Design", "Usability Testing"],
+      "average_salary": "$95,000",
+      "growth_outlook": "Faster than average (13% growth)",
+      "interests": ["Design", "Creativity", "Psychology", "Technology"],
+      "skills": ["User Research", "Wireframing", "Prototyping", "UI Design"],
+      "education": "Bachelor's in Design, HCI, or related field"
+    },
+    {
+      "title": "Cybersecurity Analyst",
+      "description": "Protect computer systems and networks from cyber threats and attacks.",
+      "salary": "$103,000",
+      "growth": "33% (Much faster than average)",
+      "interests": ["Technology", "Security", "Problem Solving", "Analytics"],
+      "skills": ["Network Security", "Ethical Hacking", "Risk Assessment", "Incident Response"],
+      "education": "Bachelor's in Cybersecurity, Computer Science, or related field"
+    },
+    {
+      "title": "Digital Marketing Specialist",
+      "description": "Promote products and services through digital channels and platforms.",
+      "salary": "$65,000",
+      "growth": "10% (Faster than average)",
+      "interests": ["Marketing", "Creativity", "Analytics", "Communication"],
+      "skills": ["SEO", "Content Marketing", "Social Media", "Data Analysis"],
+      "education": "Bachelor's in Marketing, Communications, or related field"
+    },
+    {
+      "title": "Environmental Scientist",
+      "description": "Study the environment and develop solutions to environmental problems.",
+      "salary": "$76,000",
+      "growth": "8% (Faster than average)",
+      "interests": ["Environment", "Science", "Research", "Nature"],
+      "skills": ["Data Collection", "Analysis", "Fieldwork", "Report Writing"],
+      "education": "Bachelor's in Environmental Science, Biology, or related field"
+    }
+  ],
+  "education_pathways": [
+    {
+      "career": "Data Scientist",
+      "degrees": ["Bachelor's in Computer Science", "Master's in Data Science", "PhD in Statistics"],
+      "certifications": ["Google Data Analytics", "AWS Certified Data Analytics", "IBM Data Science Professional"],
+      "entrance_exams": ["GRE", "GMAT"]
+    },
+    {
+      "career": "Software Developer",
+      "degrees": ["Bachelor's in Computer Science", "Bachelor's in Software Engineering"],
+      "certifications": ["AWS Certified Developer", "Google Associate Android Developer", "Microsoft Certified: Azure Developer"],
+      "entrance_exams": ["SAT", "ACT"]
+    }
+  ],
+  "learning_roadmaps": {
+    "Data Scientist": [
+      "Learn Python programming",
+      "Study statistics and probability",
+      "Learn SQL for database management",
+      "Study machine learning algorithms",
+      "Practice with data visualization tools",
+      "Build portfolio projects",
+      "Apply for internships"
+    ],
+    "Software Developer": [
+      "Learn programming fundamentals",
+      "Study data structures and algorithms",
+      "Learn version control with Git",
+      "Practice building full-stack applications",
+      "Learn about testing and debugging",
+      "Contribute to open source projects",
+      "Apply for developer positions"
+    ]
+  },
+  "colleges": [
+    {
+      "name": "Stanford University",
+      "location": "California, USA",
+      "ranking": 1,
+      "fee": 55000,
+      "specializations": ["Computer Science", "Engineering", "Business"],
+      "website": "https://www.stanford.edu"
+    },
+    {
+      "name": "MIT",
+      "location": "Massachusetts, USA",
+      "ranking": 2,
+      "fee": 53000,
+      "specializations": ["Technology", "Engineering", "Mathematics"],
+      "website": "https://www.mit.edu"
+    },
+    {
+      "name": "University of Toronto",
+      "location": "Ontario, Canada",
+      "ranking": 18,
+      "fee": 45000,
+      "specializations": ["Computer Science", "Medicine", "Business"],
+      "website": "https://www.utoronto.ca"
+    }
+  ]
+}

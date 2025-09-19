@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerBot - AI Career Guidance</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .mobile-container {
+      width: 100%;
+      max-width: 900px;
+      height: 85vh;
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      display: flex;
+      position: relative;
+    }
+
+    /* Left Panel - Robot */
+    .robot-panel {
+      width: 35%;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .robot-panel::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+      animation: pulseGlow 4s infinite linear;
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .robot-container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .robot {
+      width: 180px;
+      height: 250px;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .robot-head {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 60px;
+      position: relative;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .robot-face {
+      position: relative;
+      width: 70px;
+      height: 60px;
+    }
+
+    .robot-eyes {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .eye {
+      width: 16px;
+      height: 16px;
+      background: #6c5ce7;
+      border-radius: 50%;
+      position: relative;
+      animation: blink 4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 45%, 50%, 55%, 100% { height: 16px; }
+      47%, 53% { height: 3px; }
+    }
+
+    .robot-mouth {
+      width: 35px;
+      height: 10px;
+      background: #6c5ce7;
+      border-radius: 10px;
+      margin: 0 auto;
+      transition: all 0.3s;
+    }
+
+    .speaking .robot-mouth {
+      animation: talk 0.5s infinite;
+    }
+
+    @keyframes talk {
+      0%, 100% { height: 10px; }
+      50% { height: 18px; }
+    }
+
+    .robot-body {
+      width: 140px;
+      height: 120px;
+      background: white;
+      border-radius: 20px;
+      margin: 0 auto;
+      position: relative;
+      top: -10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .robot-screen {
+      width: 100px;
+      height: 70px;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 10px;
+      animation: screenPulse 3s infinite;
+    }
+
+    @keyframes screenPulse {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 1; }
+    }
+
+    .robot-status {
+      color: white;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .robot-status h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .robot-status p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: #00b894;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: statusPulse 2s infinite;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Right Panel - Chat Interface */
+    .chat-panel {
+      width: 65%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard {
+      padding: 20px;
+      background: white;
+      border-bottom: 1px solid #eef1f5;
+      position: relative;
+    }
+
+    .dashboard-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .dashboard-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(108, 92, 231, 0.4);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-right: 12px;
+      color: white;
+    }
+
+    .user-details h2 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+      color: #2d3436;
+    }
+
+    .user-details p {
+      font-size: 0.8rem;
+      color: #636e72;
+    }
+
+    .progress-container {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      color: #636e72;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #eef1f5;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 65%;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      border-radius: 3px;
+    }
+
+    .chat-container {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: #f8f9fa;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      animation: fadeIn 0.3s ease;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background: #6c5ce7;
+      color: white;
+      border-bottom-right-radius: 5px;
+    }
+
+    .bot-message {
+      align-self: flex-start;
+      background: white;
+      color: #333;
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .input-container {
+      padding: 15px 20px;
+      background: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid #eef1f5;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 12px 18px;
+      border: 2px solid #eef1f5;
+      border-radius: 25px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .text-input:focus {
+      border-color: #6c5ce7;
+    }
+
+    .voice-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c5ce7, #00cec9);
+      color: white;
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 极 4px 10px rgba(108, 92, 231, 0.3);
+      transition: all 0.3s;
+    }
+
+    .voice-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .voice-btn.listening {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(108, 92, 231, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+    }
+
+    .suggestions {
+      padding: 15px 20px;
+      background: white;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid #eef1f5;
+    }
+
+    .suggestion-chip {
+      padding: 8px 15px;
+      background: rgba(108, 92, 231, 0.1);
+      border-radius: 18px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #6c5ce7;
+    }
+
+    .suggestion-chip:hover {
+      background: rgba(108, 92, 231, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .typing-indicator {
+      align-self: flex-start;
+      background: white;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: #6c5ce7;
+      border-radius: 50%;
+      animation: typingAnimation 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingAnimation {
+      0%, 60%, 100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-container {
+        flex-direction: column;
+        height: 90vh;
+        max-width: 400px;
+      }
+
+      .robot-panel {
+        width: 100%;
+        height: 30%;
+        padding: 15px;
+      }
+
+      .chat-panel {
+        width: 100%;
+        height: 70%;
+      }
+
+      .robot {
+        width: 140px;
+        height: 200px;
+      }
+
+      .robot-head {
+        width: 100px;
+        height: 100px;
+      }
+
+      .robot-body {
+        width: 120px;
+        height: 100px;
+      }
+
+      .robot-screen {
+        width: 80px;
+        height: 60px;
+        font-size: 0.7rem;
+      }
+      
+      .dashboard-btn {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin-top: 10px;
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-container">
+    <!-- Left Panel - Robot -->
+    <div class="robot-panel">
+      <div class="robot-container">
+        <div class="robot">
+          <div class="robot-head" id="robot-head">
+            <div class="robot-face">
+              <div class="robot-eyes">
+                <div class="eye"></div>
+                <div class="eye"></div>
+              </div>
+              <div class="robot-mouth" id="robot-mouth"></div>
+            </div>
+          </div>
+          <div class="robot-body">
+            <div class="robot-screen">CareerBot AI</div>
+          </div>
+        </div>
+        <div class="robot-status">
+          <h3>CareerBot</h3>
+          <p>Your AI Career Assistant</p>
+          <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span>Online</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Chat Interface -->
+    <div class="chat-panel">
+      <div class="dashboard">
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-details">
+            <h2>Alex Johnson</h2>
+            <p>Career Explorer</p>
+          </div>
+        </div>
+        <div class="progress-container">
+          <div class="progress-label">
+            <span>Career Readiness</span>
+            <span>65%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn" id="dashboard-btn">
+          <i class="fas fa-home"></i> Dashboard
+        </a>
+      </div>
+
+      <div class="chat-container" id="chat-container">
+        <div class="message bot-message">
+          Hi Alex! I'm CareerBot, your AI career assistant. How can I help you today?
+          <div class="message-time">2:45 PM</div>
+        </div>
+
+        <div class="message user-message">
+          What tech careers are in demand right now?
+          <div class="message-time">2:46 PM</div>
+        </div>
+
+        <div class="message bot-message">
+          Currently, data science, AI engineering, and cybersecurity are among the most in-demand tech careers. Would you like me to suggest skills for any of these fields?
+          <div class="message-time">2:46 PM</div>
+        </div>
+      </div>
+
+      <div class="suggestions">
+        <div class="suggestion-chip">Career suggestions</div>
+        <div class="suggestion-chip">Skills to learn</div>
+        <div class="suggestion-chip">Job opportunities</div>
+        <div class="suggestion-chip">Education paths</div>
+      </div>
+
+      <div class="input-container">
+        <input type="text" class="text-input" id="text-input" placeholder="Type your question...">
+        <button class="voice-btn" id="voice-btn">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="voice-btn" id="send-btn" style="background: linear-gradient(135deg, #00cec9, #6c5ce7);">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chatContainer = document.getElementById('chat-container');
+    const textInput = document.getElementById('text-input');
+    const voiceBtn = document.getElementById('voice-btn');
+    const sendBtn = document.getElementById('send-btn');
+    const suggestionChips = document.querySelectorAll('.suggestion-chip');
+    const robotHead = document.getElementById('robot-head');
+    const robotMouth = document.getElementById('robot-mouth');
+
+    let isListening = false;
+    let recognition;
+
+    // Initialize speech recognition if available
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.continuous = false;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = function() {
+            isListening = true;
+            voiceBtn.classList.add('listening');
+        };
+
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            addMessage(transcript, 'user');
+            sendMessageToAI(transcript);
+        };
+
+        recognition.onend = function() {
+            isListening = false;
+            voiceBtn.classList.remove('listening');
+        };
+
+        recognition.onerror = function(event) {
+            console.error('Speech recognition error', event.error);
+            isListening = false;
+            voiceBtn.classList.remove('listening');
+            addMessage("Sorry, I couldn't hear you clearly. Please try again.", 'bot');
+        };
+    } else {
+        voiceBtn.style.display = 'none';
+        console.warn('Speech recognition not supported in this browser');
+    }
+
+    // Event listeners
+    voiceBtn.addEventListener('click', () => {
+        if (isListening) {
+            recognition.stop();
+        } else {
+            recognition.start();
+        }
+    });
+
+    sendBtn.addEventListener('click', () => {
+        if (textInput.value.trim() !== '') {
+            addMessage(textInput.value, 'user');
+            sendMessageToAI(textInput.value);
+            textInput.value = '';
+        }
+    });
+
+    textInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            sendBtn.click();
+        }
+    });
+
+    suggestionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const prompt = chip.textContent;
+            addMessage(prompt, 'user');
+            sendMessageToAI(prompt);
+        });
+    });
+
+    // Functions
+    function addMessage(text, sender) {
+        const message = document.createElement('div');
+        message.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
+        message.innerHTML = `
+            ${text}
+            <div class="message-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+        `;
+        chatContainer.appendChild(message);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+        const typingIndicator = document.createElement('div');
+        typingIndicator.classList.add('typing-indicator');
+        typingIndicator.id = 'typing-indicator';
+        typingIndicator.innerHTML = `
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+        `;
+        chatContainer.appendChild(typingIndicator);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        const typingIndicator = document.getElementById('typing-indicator');
+        if (typingIndicator) {
+            chatContainer.removeChild(typingIndicator);
+        }
+    }
+
+    function sendMessageToAI(message) {
+        addTypingIndicator();
+        robotHead.classList.add('speaking');
+
+        // Make API call to backend
+        fetch('/api/ai-chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message })
+        })
+        .then(response => response.json())
+        .then(data => {
+            removeTypingIndicator();
+            robotHead.classList.remove('speaking');
+            
+            if (data.error) {
+                addMessage("Sorry, I'm having trouble connecting right now. Please try again later.", 'bot');
+                console.error('API Error:', data.error);
+            } else {
+                addMessage(data.response, 'bot');
+                
+                // Convert text to speech
+                if (data.response) {
+                    fetch('/api/text-to-speech', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ text: data.response })
+                    })
+                    .then(response => response.json())
+                    .then(ttsData => {
+                        if (ttsData.audio) {
+                            const audio = new Audio('data:audio/mp3;base64,' + ttsData.audio);
+                            audio.play();
+                        }
+                    })
+                    .catch(error => {
+                        console.error('TTS Error:', error);
+                    });
+                }
+            }
+        })
+        .catch(error => {
+            removeTypingIndicator();
+            robotHead.classList.remove('speaking');
+            console.error('Error:', error);
+            
+            // Fallback responses if API fails
+            let response = "";
+            
+            if (message.toLowerCase().includes("career") || message.toLowerCase().includes("suggestion")) {
+                response = "Based on your skills and interests, I'd recommend exploring careers in Data Science, UX Design, or Cloud Engineering. These fields have strong growth projections and match your profile.";
+            } else if (message.toLowerCase().includes("skill") || message.toLowerCase().includes("learn")) {
+                response = "For tech careers, important skills to develop include programming (Python, JavaScript), data analysis, cloud computing, and soft skills like communication and problem-solving.";
+            } else if (message.toLowerCase().includes("job") || message.toLowerCase().includes("opportunit")) {
+                response = "I'm checking current job opportunities... Based on your profile, there are 23 suitable positions in your area. Would you like me to help you prepare for applications?";
+            } else if (message.toLowerCase().includes("education") || message.toLowerCase().includes("path")) {
+                response = "There are several paths to build your career: traditional degrees, bootcamps, online courses, or self-study. I can recommend specific resources based on your goals.";
+            } else {
+                response = "I'm here to help with your career journey! You can ask me about career options, skills development, job opportunities, or education paths. What would you like to explore?";
+            }
+            
+            addMessage(response, 'bot');
+        });
+    }
+  </script>
+</body>
+</html>

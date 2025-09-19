@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Guidance - CareerPath AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #2d3748;
+            color: white;
+            padding: 1.5rem 0;
+        }
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #4a5568;
+        }
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #4361ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        .user-name {
+            font-weight: 600;
+        }
+        .user-email {
+            font-size: 0.8rem;
+            color: #cbd5e0;
+        }
+        .dashboard-container {
+    display: flex;
+    height: 100vh;          /* full viewport height */
+    overflow: hidden;       /* prevent page scroll */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2d3748;
+    color: white;
+    padding: 1.5rem 0;
+    height: 100vh;          /* full height */
+    position: sticky;       /* sidebar won’t move */
+    top: 0;
+    flex-shrink: 0;         /* don’t shrink */
+    overflow-y: auto;       /* sidebar itself can scroll if items > screen */
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid #4a5568;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.nav-item {
+    padding: 0.75rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: #4a5568;
+    border-left: 4px solid #63b3ed;
+}
+
+.main-content {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;       /* only content scrolls */
+}
+
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-item:hover, .nav-item.active {
+            background-color: #4a5568;
+            color: white;
+        }
+        .nav-item i {
+            margin-right: 0.8rem;
+            width: 20px;
+            text-align: center;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        .search-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .search-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .search-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0 1.5rem;
+            cursor: pointer;
+        }
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            background-color: white;
+        }
+        .results-section {
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+        .education-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .education-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .education-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .education-header {
+            padding: 1.5rem;
+            background-color: #4361ee;
+            color: white;
+        }
+        .education-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .education-provider {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .education-body {
+            padding: 1.5rem;
+        }
+        .education-details {
+            margin-bottom: 1.5rem;
+        }
+        .education-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .detail-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        .detail-value {
+            color: #2d3748;
+        }
+        .education-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        .education-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .primary-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+        }
+        .primary-btn:hover {
+            background-color: #3a56d4;
+        }
+        .secondary-btn {
+            background-color: transparent;
+            color: #4361ee;
+            border: 1px solid #4361ee;
+        }
+        .secondary-btn:hover {
+            background-color: #f7fafc;
+        }
+        .recommended-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        @media (max-width: 968px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            .sidebar-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+            }
+            .nav-item {
+                padding: 0.8rem 1rem;
+                white-space: nowrap;
+            }
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">CareerPath<span>AI</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.name[0] }}</div>
+                    <div>
+                        <div class="user-name">{{ user.name }}</div>
+                        <div class="user-email">{{ session.user }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-item">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="{{ url_for('career_recommendations') }}" class="nav-item">
+                    <i class="fas fa-brain"></i> Career Recommendations
+                </a>
+                <a href="{{ url_for('education_guidance') }}" class="nav-item active">
+                    <i class="fas fa-graduation-cap"></i> Education Guidance
+                </a>
+                <a href="{{ url_for('skill_gap') }}" class="nav-item">
+                    <i class="fas fa-road"></i> Skill Gap Analysis
+                </a>
+                <a href="{{ url_for('college_finder') }}" class="nav-item">
+                    <i class="fas fa-search"></i> College Finder
+                </a>
+                <a href="{{ url_for('ai_speaker') }}" class="nav-item">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Education Guidance</h1>
+            </div>
+            
+            <div class="search-section">
+                <h2 class="section-title">Find Educational Pathways</h2>
+                <form class="search-form">
+                    <input type="text" class="search-input" placeholder="Search for courses, degrees, or certifications...">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+                <div class="filter-options">
+                    <select class="filter-select">
+                        <option value="">All Education Levels</option>
+                        <option value="certificate">Certificate</option>
+                        <option value="associate">Associate Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">All Fields</option>
+                        <option value="technology">Technology</option>
+                        <option value="business">Business</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="sciences">Sciences</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">All Formats</option>
+                        <option value="online">Online</option>
+                        <option value="on-campus">On-Campus</option>
+                        <option value="hybrid">Hybrid</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2 class="section-title">Recommended For You</h2>
+                <div class="education-cards">
+                    <div class="education-card">
+                        <div class="education-header">
+                            <h3 class="education-title">Data Science Master's Degree</h3>
+                            <p class="education-provider">Stanford University</p>
+                        </div>
+                        <div class="education-body">
+                            <div class="education-details">
+                                <div class="education-detail">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">2 years</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Format:</span>
+                                    <span class="detail-value">On-Campus</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Tuition:</span>
+                                    <span class="detail-value">$55,000/year</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Application Deadline:</span>
+                                    <span class="detail-value">Dec 15, 2023</span>
+                                </div>
+                            </div>
+                            <div class="education-actions">
+                                <button class="education-btn primary-btn">View detail</button>
+                                <button class="education-btn secondary-btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="education-card">
+                        <div class="education-header">
+                            <h3 class="education-title">Google Data Analytics Certificate</h3>
+                            <p class="education-provider">Google via Coursera</p>
+                        </div>
+                        <div class="education-body">
+                            <div class="education-details">
+                                <div class="education-detail">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">6 months</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Format:</span>
+                                    <span class="detail-value">Online</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Cost:</span>
+                                    <span class="detail-value">$39/month</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Skill Level:</span>
+                                    <span class="detail-value">Beginner</span>
+                                </div>
+                            </div>
+                            <div class="education-actions">
+                                <button class="education-btn primary-btn">View detail</button>
+                                <button class="education-btn secondary-btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="education-card">
+                        <div class="education-header">
+                            <h3 class="education-title">Machine Learning Bootcamp</h3>
+                            <p class="education-provider">Springboard</p>
+                        </div>
+                        <div class="education-body">
+                            <div class="education-details">
+                                <div class="education-detail">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">6 months</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Format:</span>
+                                    <span class="detail-value">Online</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Cost:</span>
+                                    <span class="detail-value">$8,500</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Mentorship:</span>
+                                    <span class="detail-value">Included</span>
+                                </div>
+                            </div>
+                            <div class="education-actions">
+                                <button class="education-btn primary-btn">View detail</button>
+                                <button class="education-btn secondary-btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="recommended-section">
+                <h2 class="section-title">Based on Your Career Goals</h2>
+                <div class="education-cards">
+                    <div class="education-card">
+                        <div class="education-header">
+                            <h3 class="education-title">Python Programming Nanodegree</h3>
+                            <p class="education-provider">Udacity</p>
+                        </div>
+                        <div class="education-body">
+                            <div class="education-details">
+                                <div class="education-detail">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">3 months</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Format:</span>
+                                    <span class="detail-value">Online</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Cost:</span>
+                                    <span class="detail-value">$399/month</span>
+                                </div>
+                            </div>
+                            <div class="education-actions">
+                                <button class="education-btn primary-btn">View detail</button>
+                                <button class="education-btn secondary-btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="education-card">
+                        <div class="education-header">
+                            <h3 class="education-title">Statistics for Data Science</h3>
+                            <p class="education-provider">edX</p>
+                        </div>
+                        <div class="education-body">
+                            <div class="education-details">
+                                <div class="education-detail">
+                                    <span class="detail-label">Duration:</span>
+                                    <span class="detail-value">8 weeks</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Format:</span>
+                                    <span class="detail-value">Online</span>
+                                </div>
+                                <div class="education-detail">
+                                    <span class="detail-label">Cost:</span>
+                                    <span class="detail-value">Free (Certificate $99)</span>
+                                </div>
+                            </div>
+                            <div class="education-actions">
+                                <button class="education-btn primary-btn">View detail</button>
+                                <button class="education-btn secondary-btn">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis - CareerPath AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+       
+       
+    /* Sidebar Styles - Matching your existing design */
+    .dashboard-container {
+    display: flex;
+    height: 100vh;          /* full viewport height */
+    overflow: hidden;       /* prevent page scroll */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2d3748;
+    color: white;
+    padding: 1.5rem 0;
+    height: 100vh;          /* full height */
+    position: sticky;       /* sidebar won’t move */
+    top: 0;
+    flex-shrink: 0;         /* don’t shrink */
+    overflow-y: auto;       /* sidebar itself can scroll if items > screen */
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid #4a5568;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.nav-item {
+    padding: 0.75rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: #4a5568;
+    border-left: 4px solid #63b3ed;
+}
+
+.main-content {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;       /* only content scrolls */
+}
+
+
+    .sidebar-header {
+        padding: 0 1.5rem 1.5rem;
+        border-bottom: 1px solid #4a5568;
+    }
+
+    .sidebar-logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: white;
+    }
+
+    .sidebar-logo span {
+        color: #4361ee;
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4361ee, #3a56d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-right: 1rem;
+        color: white;
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .user-email {
+        font-size: 0.8rem;
+        color: #cbd5e0;
+    }
+
+    .sidebar-nav {
+        padding: 1.5rem 0;
+    }
+
+    .nav-item {
+        padding: 0.8rem 1.5rem;
+        display: flex;
+        align-items: center;
+        color: #cbd5e0;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-left: 3px solid transparent;
+    }
+
+    .nav-item:hover {
+        background-color: rgba(66, 153, 225, 0.1);
+        color: white;
+        border-left-color: #4361ee;
+    }
+
+    .nav-item.active {
+        background-color: rgba(66, 153, 225, 0.2);
+        color: white;
+        border-left-color: #4361ee;
+    }
+
+    .nav-item i {
+        margin-right: 0.8rem;
+        width: 20px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    /* Main content adjustment to account for fixed sidebar */
+    .main-content {
+        flex: 1;
+        padding: 2rem;
+        background-color: #f8f9fa;
+        overflow-y: auto;
+        margin-left: 280px; /* Match sidebar width */
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 968px) {
+        .sidebar {
+            width: 100%;
+            height: auto;
+            position: relative;
+            margin-left: 0;
+        }
+        
+        .main-content {
+            margin-left: 0;
+        }
+        
+        .sidebar-nav {
+            display: flex;
+            overflow-x: auto;
+            padding: 0;
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1rem;
+            white-space: nowrap;
+            border-left: none;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .nav-item:hover,
+        .nav-item.active {
+            border-left: none;
+            border-bottom-color: #4361ee;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .sidebar {
+            padding: 1rem 0;
+        }
+        
+        .sidebar-header {
+            padding: 0 1rem 1rem;
+        }
+        
+        .user-info {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .user-avatar {
+            margin-right: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-item {
+            padding: 0.6rem 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .nav-item i {
+            margin-right: 0.5rem;
+            font-size: 1rem;
+        }
+    }
+
+    /* Scrollbar styling for sidebar */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+        background: #2d3748;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #4a5568;
+        border-radius: 3px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb:hover {
+        background: #718096;
+    }
+
+
+        /* Sidebar Styles (same as before) */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            background-color: #f8f9fa;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        /* Learning Path Styles */
+        .learning-path {
+            margin-top: 2rem;
+        }
+
+        .path-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .path-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .path-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .path-content {
+            flex: 1;
+        }
+
+        .path-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .path-desc {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .path-action {
+            display: flex;
+            gap: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .path-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .course-btn {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+
+        .course-btn:hover {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+            transform: translateY(-2px);
+        }
+
+        .roadmap-btn {
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+        }
+
+        .roadmap-btn:hover {
+            background: linear-gradient(135deg, #3a56d4, #2d4ec2);
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        .close-modal:hover {
+            color: #2d3748;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        /* Courses Modal */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .course-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .course-platform {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .course-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .course-link:hover {
+            background: linear-gradient(135deg, #3a56d4, #2d4ec2);
+            transform: translateY(-2px);
+        }
+
+        /* Roadmap Modal */
+        .roadmap-steps {
+            margin-bottom: 2rem;
+        }
+
+        .roadmap-step {
+            display: flex;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .roadmap-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -1.5rem;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .step-desc {
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .resources-list {
+            margin-top: 1rem;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-icon {
+            margin-right: 0.5rem;
+            color: #4361ee;
+        }
+
+        .resource-link {
+            color: #4361ee;
+            text-decoration: none;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .path-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .path-number {
+                margin-bottom: 1rem;
+            }
+            
+            .path-content {
+                margin-bottom: 1rem;
+            }
+            
+            .path-action {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+            }
+            
+            .path-action {
+                flex-direction: column;
+            }
+            
+            .path-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .path-item {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .path-item:nth-child(1) { animation-delay: 0.1s; }
+        .path-item:nth-child(2) { animation-delay: 0.2s; }
+        .path-item:nth-child(3) { animation-delay: 0.3s; }
+        .path-item:nth-child(4) { animation-delay: 0.4s; }
+        .path-item:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <!-- Sidebar content (same as before) -->
+            <div class="sidebar-header">
+                <div class="sidebar-logo">CareerPath<span>AI</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.name[0] }}</div>
+                    <div>
+                        <div class="user-name">{{ user.name }}</div>
+                        <div class="user-email">{{ session.user }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{{ url_for('profile') }}" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+                <a href="{{ url_for('career_recommendations') }}" class="nav-item"><i class="fas fa-brain"></i> Career Recommendations</a>
+                <a href="{{ url_for('education_guidance') }}" class="nav-item"><i class="fas fa-graduation-cap"></i> Education Guidance</a>
+                <a href="{{ url_for('skill_gap') }}" class="nav-item active"><i class="fas fa-road"></i> Skill Gap Analysis</a>
+                <a href="{{ url_for('college_finder') }}" class="nav-item"><i class="fas fa-search"></i> College Finder</a>
+                <a href="{{ url_for('ai_speaker') }}" class="nav-item"><i class="fas fa-robot"></i> AI Assistant</a>
+                <a href="{{ url_for('logout') }}" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 class="section-title">Skill Gap Analysis</h1>
+            
+            <div class="learning-path">
+                <h2 class="section-title">Your Learning Roadmap</h2>
+                
+                <!-- Advanced SQL -->
+                <div class="path-item">
+                    <div class="path-number">1</div>
+                    <div class="path-content">
+                        <div class="path-title">Learn Advanced SQL</div>
+                        <div class="path-desc">Complete an advanced SQL course focusing on complex queries and database management</div>
+                    </div>
+                    <div class="path-action">
+                        <button class="path-btn course-btn" data-target="sql-courses">Find Courses</button>
+                        <button class="path-btn roadmap-btn" data-target="sql-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+                
+                <!-- Statistics -->
+                <div class="path-item">
+                    <div class="path-number">2</div>
+                    <div class="path-content">
+                        <div class="path-title">Study Statistics Fundamentals</div>
+                        <div class="path-desc">Build a strong foundation in statistical concepts and methods</div>
+                    </div>
+                    <div class="path-action">
+                        <button class="path-btn course-btn" data-target="stats-courses">Find Courses</button>
+                        <button class="path-btn roadmap-btn" data-target="stats-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+                
+                <!-- Machine Learning -->
+                <div class="path-item">
+                    <div class="path-number">3</div>
+                    <div class="path-content">
+                        <div class="path-title">Master Machine Learning Basics</div>
+                        <div class="path-desc">Learn fundamental machine learning algorithms and applications</div>
+                    </div>
+                    <div class="path-action">
+                        <button class="path-btn course-btn" data-target="ml-courses">Find Courses</button>
+                        <button class="path-btn roadmap-btn" data-target="ml-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+                
+                <!-- Data Visualization -->
+                <div class="path-item">
+                    <div class="path-number">4</div>
+                    <div class="path-content">
+                        <div class="path-title">Develop Data Visualization Skills</div>
+                        <div class="path-desc">Learn to create effective visualizations using tools like Tableau or Matplotlib</div>
+                    </div>
+                    <div class="path-action">
+                        <button class="path-btn course-btn" data-target="viz-courses">Find Courses</button>
+                        <button class="path-btn roadmap-btn" data-target="viz-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Project -->
+                <div class="path-item">
+                    <div class="path-number">5</div>
+                    <div class="path-content">
+                        <div class="path-title">Build a Portfolio Project</div>
+                        <div class="path-desc">Apply your skills to a real-world data science project for your portfolio</div>
+                    </div>
+                    <div class="path-action">
+                        <button class="path-btn course-btn" data-target="portfolio-courses">Get Ideas</button>
+                        <button class="path-btn roadmap-btn" data-target="portfolio-roadmap">View Roadmap</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Modal -->
+    <div class="modal" id="courses-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2 class="modal-title" id="courses-modal-title">Recommended Courses</h2>
+            <div class="courses-grid" id="courses-container">
+                <!-- Courses will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Roadmap Modal -->
+    <div class="modal" id="roadmap-modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2 class="modal-title" id="roadmap-modal-title">Learning Roadmap</h2>
+            <div class="roadmap-steps" id="roadmap-container">
+                <!-- Roadmap steps will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Course data
+        const courseData = {
+            'sql-courses': [
+                {
+                    name: 'Advanced SQL Mastery',
+                    platform: 'Coursera',
+                    link: 'https://www.coursera.org/learn/advanced-sql',
+                    description: 'Master complex SQL queries, window functions, and database optimization'
+                },
+                {
+                    name: 'SQL for Data Science',
+                    platform: 'Udemy',
+                    link: 'https://www.udemy.com/course/sql-for-data-science/',
+                    description: 'Learn SQL specifically for data analysis and data science applications'
+                },
+                {
+                    name: 'Database Management Essentials',
+                    platform: 'edX',
+                    link: 'https://www.edx.org/learn/database-management',
+                    description: 'Comprehensive course on database design and management'
+                }
+            ],
+            'stats-courses': [
+                {
+                    name: 'Statistics with R',
+                    platform: 'Coursera',
+                    link: 'https://www.coursera.org/specializations/statistics',
+                    description: 'Learn statistical concepts and apply them using R programming'
+                },
+                {
+                    name: 'Intro to Statistics',
+                    platform: 'Udacity',
+                    link: 'https://www.udacity.com/course/intro-to-statistics--st101',
+                    description: 'Fundamental statistics course for data professionals'
+                },
+                {
+                    name: 'Probability and Statistics',
+                    platform: 'Khan Academy',
+                    link: 'https://www.khanacademy.org/math/statistics-probability',
+                    description: 'Free comprehensive course on probability and statistics'
+                }
+            ],
+            'ml-courses': [
+                {
+                    name: 'Machine Learning A-Z',
+                    platform: 'Udemy',
+                    link: 'https://www.udemy.com/course/machinelearning/',
+                    description: 'Hands-on course covering various machine learning algorithms'
+                },
+                {
+                    name: 'Machine Learning',
+                    platform: 'Coursera',
+                    link: 'https://www.coursera.org/learn/machine-learning',
+                    description: 'Andrew Ng\'s famous machine learning course'
+                },
+                {
+                    name: 'Intro to Machine Learning',
+                    platform: 'Udacity',
+                    link: 'https://www.udacity.com/course/intro-to-machine-learning--ud120',
+                    description: 'Practical introduction to machine learning concepts'
+                }
+            ],
+            'viz-courses': [
+                {
+                    name: 'Data Visualization with Tableau',
+                    platform: 'Udemy',
+                    link: 'https://www.udemy.com/course/tableau10/',
+                    description: 'Master Tableau for creating interactive dashboards'
+                },
+                {
+                    name: 'Data Visualization with Python',
+                    platform: 'Coursera',
+                    link: 'https://www.coursera.org/learn/python-data-visualization',
+                    description: 'Learn Matplotlib, Seaborn, and Plotly for data visualization'
+                },
+                {
+                    name: 'Data Visualization Fundamentals',
+                    platform: 'LinkedIn Learning',
+                    link: 'https://www.linkedin.com/learning/data-visualization-fundamentals',
+                    description: 'Learn the principles of effective data visualization'
+                }
+            ],
+            'portfolio-courses': [
+                {
+                    name: 'Data Science Portfolio Guide',
+                    platform: 'Towards Data Science',
+                    link: 'https://towardsdatascience.com/how-to-build-a-data-science-portfolio-5f566517c79c',
+                    description: 'Guide to building an impressive data science portfolio'
+                },
+                {
+                    name: 'Project Ideas for Data Science',
+                    platform: 'GitHub',
+                    link: 'https://github.com/dylanbc/data-science-portfolio',
+                    description: 'Collection of data science project ideas and examples'
+                },
+                {
+                    name: 'Build Your Data Science Portfolio',
+                    platform: 'DataCamp',
+                    link: 'https://www.datacamp.com/projects',
+                    description: 'Hands-on projects to build your data science portfolio'
+                }
+            ]
+        };
+
+        // Roadmap data
+        const roadmapData = {
+            'sql-roadmap': [
+                {
+                    title: 'Basic SQL Review',
+                    description: 'Refresh your knowledge of basic SQL syntax, SELECT statements, and simple queries'
+                },
+                {
+                    title: 'Complex Queries',
+                    description: 'Learn JOIN operations, subqueries, and advanced filtering techniques'
+                },
+                {
+                    title: 'Window Functions',
+                    description: 'Master advanced window functions for analytical queries'
+                },
+                {
+                    title: 'Database Optimization',
+                    description: 'Learn about indexes, query optimization, and database performance tuning'
+                },
+                {
+                    title: 'Real-world Projects',
+                    description: 'Apply your skills to real-world database problems and scenarios'
+                }
+            ],
+            'stats-roadmap': [
+                {
+                    title: 'Descriptive Statistics',
+                    description: 'Learn about measures of central tendency, variability, and data distributions'
+                },
+                {
+                    title: 'Probability Theory',
+                    description: 'Understand probability concepts, distributions, and rules'
+                },
+                {
+                    title: 'Inferential Statistics',
+                    description: 'Master hypothesis testing, confidence intervals, and statistical significance'
+                },
+                {
+                    title: 'Regression Analysis',
+                    description: 'Learn linear and multiple regression techniques'
+                },
+                {
+                    title: 'Statistical Software',
+                    description: 'Apply statistical concepts using R, Python, or specialized software'
+                }
+            ],
+            'ml-roadmap': [
+                {
+                    title: 'Mathematics Foundation',
+                    description: 'Build foundation in linear algebra, calculus, and statistics'
+                },
+                {
+                    title: 'Supervised Learning',
+                    description: 'Learn regression, classification, and evaluation metrics'
+                },
+                {
+                    title: 'Unsupervised Learning',
+                    description: 'Master clustering, dimensionality reduction, and association rules'
+                },
+                {
+                    title: 'Neural Networks',
+                    description: 'Introduction to deep learning and neural networks'
+                },
+                {
+                    title: 'ML Project',
+                    description: 'Complete an end-to-end machine learning project'
+                }
+            ],
+            'viz-roadmap': [
+                {
+                    title: 'Visualization Principles',
+                    description: 'Learn the fundamentals of effective data visualization'
+                },
+                {
+                    title: 'Chart Types',
+                    description: 'Understand when and how to use different chart types'
+                },
+                {
+                    title: 'Tool Selection',
+                    description: 'Choose between Tableau, Power BI, Python, or R for visualization'
+                },
+                {
+                    title: 'Dashboard Design',
+                    description: 'Learn principles of effective dashboard design and layout'
+                },
+                {
+                    title: 'Interactive Visualizations',
+                    description: 'Create interactive visualizations for better data exploration'
+                }
+            ],
+            'portfolio-roadmap': [
+                {
+                    title: 'Project Ideation',
+                    description: 'Identify interesting problems and datasets for your portfolio'
+                },
+                {
+                    title: 'Data Collection',
+                    description: 'Gather and clean data for your projects'
+                },
+                {
+                    title: 'Analysis & Modeling',
+                    description: 'Apply analytical and modeling techniques to your data'
+                },
+                {
+                    title: 'Visualization',
+                    description: 'Create compelling visualizations to communicate your findings'
+                },
+                {
+                    title: 'Documentation',
+                    description: 'Document your process and create a portfolio showcase'
+                }
+            ]
+        };
+
+        // Modal functionality
+        const coursesModal = document.getElementById('courses-modal');
+        const roadmapModal = document.getElementById('roadmap-modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+
+        // Open courses modal
+        document.querySelectorAll('.course-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const title = this.closest('.path-item').querySelector('.path-title').textContent;
+                
+                document.getElementById('courses-modal-title').textContent = `Courses for ${title}`;
+                displayCourses(target);
+                coursesModal.style.display = 'flex';
+            });
+        });
+
+        // Open roadmap modal
+        document.querySelectorAll('.roadmap-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const title = this.closest('.path-item').querySelector('.path-title').textContent;
+                
+                document.getElementById('roadmap-modal-title').textContent = `Roadmap for ${title}`;
+                displayRoadmap(target);
+                roadmapModal.style.display = 'flex';
+            });
+        });
+
+        // Close modals
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                coursesModal.style.display = 'none';
+                roadmapModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === coursesModal) {
+                coursesModal.style.display = 'none';
+            }
+            if (event.target === roadmapModal) {
+                roadmapModal.style.display = 'none';
+            }
+        });
+
+        // Display courses in modal
+        function displayCourses(target) {
+            const coursesContainer = document.getElementById('courses-container');
+            coursesContainer.innerHTML = '';
+            
+            if (courseData[target]) {
+                courseData[target].forEach(course => {
+                    const courseCard = document.createElement('div');
+                    courseCard.className = 'course-card';
+                    courseCard.innerHTML = `
+                        <div class="course-name">${course.name}</div>
+                        <div class="course-platform">${course.platform}</div>
+                        <p>${course.description}</p>
+                        <a href="${course.link}" target="_blank" class="course-link">View Course</a>
+                    `;
+                    coursesContainer.appendChild(courseCard);
+                });
+            }
+        }
+
+        // Display roadmap in modal
+        function displayRoadmap(target) {
+            const roadmapContainer = document.getElementById('roadmap-container');
+            roadmapContainer.innerHTML = '';
+            
+            if (roadmapData[target]) {
+                roadmapData[target].forEach((step, index) => {
+                    const stepElement = document.createElement('div');
+                    stepElement.className = 'roadmap-step';
+                    stepElement.innerHTML = `
+                        <div class="step-number">${index + 1}</div>
+                        <div class="step-content">
+                            <div class="step-title">${step.title}</div>
+                            <div class="step-desc">${step.description}</div>
+                        </div>
+                    `;
+                    roadmapContainer.appendChild(stepElement);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendations - CareerPath AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your existing CSS styles remain the same */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .dashboard-container {
+    display: flex;
+    height: 100vh;          /* full viewport height */
+    overflow: hidden;       /* prevent page scroll */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2d3748;
+    color: white;
+    padding: 1.5rem 0;
+    height: 100vh;          /* full height */
+    position: sticky;       /* sidebar won’t move */
+    top: 0;
+    flex-shrink: 0;         /* don’t shrink */
+    overflow-y: auto;       /* sidebar itself can scroll if items > screen */
+}
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid #4a5568;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.nav-item {
+    padding: 0.75rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: #4a5568;
+    border-left: 4px solid #63b3ed;
+}
+
+.main-content {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;       /* only content scrolls */
+}
+
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #4a5568;
+        }
+        
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #4361ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .user-name {
+            font-weight: 600;
+        }
+        
+        .user-email {
+            font-size: 0.8rem;
+            color: #cbd5e0;
+        }
+        
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: #4a5568;
+            color: white;
+        }
+        
+        .nav-item i {
+            margin-right: 0.8rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .user-interests {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .interests-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+        
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .interest-tag {
+            background-color: #4361ee;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .edit-interests-btn {
+            background-color: transparent;
+            color: #4361ee;
+            border: 1px solid #4361ee;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .edit-interests-btn:hover {
+            background-color: #f7fafc;
+        }
+        
+        .assessment-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .assessment-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+        
+        .assessment-description {
+            color: #718096;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .start-assessment-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .start-assessment-btn:hover {
+            background-color: #3a56d4;
+        }
+        
+        .recommendations-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+        
+        .career-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .career-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .career-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            position: relative;
+        }
+        
+        .career-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .match-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: white;
+            color: #4361ee;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .career-body {
+            padding: 1.5rem;
+        }
+        
+        .career-description {
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+        
+        .career-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .career-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #2d3748;
+        }
+        
+        .shared-interests {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .shared-interests-title {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+        
+        .interests-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        
+        .interest-item {
+            background-color: #ebf4ff;
+            color: #4361ee;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .career-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .career-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .primary-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+        }
+        
+        .primary-btn:hover {
+            background-color: #3a56d4;
+        }
+        
+        .secondary-btn {
+            background-color: transparent;
+            color: #4361ee;
+            border: 1px solid #4361ee;
+        }
+        
+        .secondary-btn:hover {
+            background-color: #f7fafc;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .interest-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .interest-option.selected {
+            border-color: #4361ee;
+            background-color: #ebf4ff;
+        }
+        
+        .interest-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #718096;
+        }
+        
+        .interest-option.selected .interest-icon {
+            color: #4361ee;
+        }
+        
+        .interest-name {
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        
+        .cancel-btn {
+            background-color: transparent;
+            color: #718096;
+            border: 1px solid #e2e8f0;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .save-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .save-btn:hover {
+            background-color: #3a56d4;
+        }
+        
+        /* Career Detail Modal Styles */
+        .career-detail-modal .modal-content {
+            max-width: 700px;
+        }
+        
+        .career-detail-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            border-radius: 8px 8px 0 0;
+            margin: -2rem -2rem 1.5rem -2rem;
+        }
+        
+        .career-detail-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .career-detail-match {
+            background-color: white;
+            color: #4361ee;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .detail-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #2d3748;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .detail-section-content {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        .skills-list, .responsibilities-list {
+            list-style-type: none;
+        }
+        
+        .skills-list li, .responsibilities-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skills-list li:before {
+            content: "•";
+            color: #4361ee;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .responsibilities-list li:before {
+            content: "✓";
+            color: #4361ee;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Saved careers notification */
+        .saved-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .saved-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 968px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            
+            .sidebar-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+            }
+            
+            .nav-item {
+                padding: 0.8rem 1rem;
+                white-space: nowrap;
+            }
+            
+            .interests-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">CareerPath<span>AI</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.name[0] }}</div>
+                    <div>
+                        <div class="user-name">{{ user.name }}</div>
+                        <div class="user-email">{{ session.user }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-item">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="{{ url_for('career_recommendations') }}" class="nav-item active">
+                    <i class="fas fa-brain"></i> Career Recommendations
+                </a>
+                <a href="{{ url_for('education_guidance') }}" class="nav-item">
+                    <i class="fas fa-graduation-cap"></i> Education Guidance
+                </a>
+                <a href="{{ url_for('skill_gap') }}" class="nav-item">
+                    <i class="fas fa-road"></i> Skill Gap Analysis
+                </a>
+                <a href="{{ url_for('college_finder') }}" class="nav-item">
+                    <i class="fas fa-search"></i> College Finder
+                </a>
+                <a href="{{ url_for('ai_speaker') }}" class="nav-item">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">Career Recommendations</h1>
+            </div>
+            
+            <div class="user-interests">
+                <h3 class="interests-title">Your Interests</h3>
+                <div class="interests-container" id="user-interests-container">
+                    {% for interest in user.profile.interests %}
+                    <span class="interest-tag">{{ interest }}</span>
+                    {% endfor %}
+                </div>
+                <button class="edit-interests-btn" id="edit-interests-btn">Edit Interests</button>
+            </div>
+            
+            <div class="assessment-section">
+                <h2 class="assessment-title">Take the Career Assessment</h2>
+                <p class="assessment-description">Complete our comprehensive assessment to get personalized career recommendations based on your skills, interests, education level, and personality type.</p>
+                <button class="start-assessment-btn">Start Assessment</button>
+            </div>
+            
+            <div class="recommendations-section">
+                <h2 class="section-title">Recommended Careers For You</h2>
+                <div class="career-cards" id="career-cards-container">
+                    {% for career in recommended_careers %}
+                    <div class="career-card" data-career-id="{{ career.id }}">
+                        <div class="career-header">
+                            <h3 class="career-title">{{ career.title }}</h3>
+                            <span class="match-badge">{{ career.match_score }}% Match</span>
+                        </div>
+                        <div class="career-body">
+                            <p class="career-description">{{ career.description }}</p>
+                            <div class="career-details">
+                                <div class="career-detail">
+                                    <span class="detail-label">Average Salary:</span>
+                                    <span class="detail-value">{{ career.salary }}</span>
+                                </div>
+                                <div class="career-detail">
+                                    <span class="detail-label">Growth Outlook:</span>
+                                    <span class="detail-value">{{ career.growth }}</span>
+                                </div>
+                                <div class="career-detail">
+                                    <span class="detail-label">Education Required:</span>
+                                    <span class="detail-value">{{ career.education }}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shared-interests">
+                                <div class="shared-interests-title">Matching Interests:</div>
+                                <div class="interests-list">
+                                    {% for interest in career.interests %}
+                                    {% if interest in user.profile.interests %}
+                                    <span class="interest-item">{{ interest }}</span>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="career-actions">
+                                <button class="career-btn primary-btn view-details-btn" data-career-id="{{ career.id }}">View Details</button>
+                                <button class="career-btn secondary-btn save-career-btn" data-career-id="{{ career.id }}">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Interests Modal -->
+    <div class="modal" id="interests-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Select Your Interests</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="interests-grid" id="interests-grid">
+                <div class="interest-option" data-interest="Technology">
+                    <i class="fas fa-laptop-code interest-icon"></i>
+                    <span class="interest-name">Technology</span>
+                </div>
+                <div class="interest-option" data-interest="Design">
+                    <i class="fas fa-paint-brush interest-icon"></i>
+                    <span class="interest-name">Design</span>
+                </div>
+                <div class="interest-option" data-interest="Analytics">
+                    <i class="fas fa-chart-line interest-icon"></i>
+                    <span class="interest-name">Analytics</span>
+                </div>
+                <div class="interest-option" data-interest="Science">
+                    <i class="fas fa-flask interest-icon"></i>
+                    <span class="interest-name">Science</span>
+                </div>
+                <div class="interest-option" data-interest="Mathematics">
+                    <i class="fas fa-calculator interest-icon"></i>
+                    <span class="interest-name">Mathematics</span>
+                </div>
+                <div class="interest-option" data-interest="Research">
+                    <i class="fas fa-search interest-icon"></i>
+                    <span class="interest-name">Research</span>
+                </div>
+                <div class="interest-option" data-interest="Creativity">
+                    <i class="fas fa-lightbulb interest-icon"></i>
+                    <span class="interest-name">Creativity</span>
+                </div>
+                <div class="interest-option" data-interest="Innovation">
+                    <i class="fas fa-rocket interest-icon"></i>
+                    <span class="interest-name">Innovation</span>
+                </div>
+                <div class="interest-option" data-interest="Psychology">
+                    <i class="fas fa-brain interest-icon"></i>
+                    <span class="interest-name">Psychology</span>
+                </div>
+                <div class="interest-option" data-interest="Marketing">
+                    <i class="fas fa-bullhorn interest-icon"></i>
+                    <span class="interest-name">Marketing</span>
+                </div>
+                <div class="interest-option" data-interest="Communication">
+                    <i class="fas fa-comments interest-icon"></i>
+                    <span class="interest-name">Communication</span>
+                </div>
+                <div class="interest-option" data-interest="Environment">
+                    <i class="fas fa-leaf interest-icon"></i>
+                    <span class="interest-name">Environment</span>
+                </div>
+                <div class="interest-option" data-interest="Nature">
+                    <i class="fas fa-tree interest-icon"></i>
+                    <span class="interest-name">Nature</span>
+                </div>
+                <div class="interest-option" data-interest="Security">
+                    <i class="fas fa-shield-alt interest-icon"></i>
+                    <span class="interest-name">Security</span>
+                </div>
+                <div class="interest-option" data-interest="Problem Solving">
+                    <i class="fas fa-puzzle-piece interest-icon"></i>
+                    <span class="interest-name">Problem Solving</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" id="cancel-interests">Cancel</button>
+                <button class="save-btn" id="save-interests">Save Interests</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Detail Modal -->
+    <div class="modal career-detail-modal" id="career-detail-modal">
+        <div class="modal-content">
+            <div class="career-detail-header">
+                <h2 class="career-detail-title" id="detail-career-title">Software Developer</h2>
+                <span class="career-detail-match" id="detail-match-score">92% Match</span>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Overview</h3>
+                <p class="detail-section-content" id="detail-overview">Software developers design, develop, and test software applications for various platforms and industries.</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Salary Information</h3>
+                <p class="detail-section-content" id="detail-salary">$107,510 per year (median)</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Job Outlook</h3>
+                <p class="detail-section-content" id="detail-growth">22% growth (Much faster than average)</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Education Required</h3>
+                <p class="detail-section-content" id="detail-education">Bachelor's degree in Computer Science or related field</p>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Key Skills</h3>
+                <ul class="detail-section-content skills-list" id="detail-skills">
+                    <li>Programming languages (Java, Python, JavaScript, etc.)</li>
+                    <li>Problem-solving abilities</li>
+                    <li>Software development methodologies</li>
+                    <li>Database management</li>
+                    <li>Team collaboration</li>
+                </ul>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Typical Responsibilities</h3>
+                <ul class="detail-section-content responsibilities-list" id="detail-responsibilities">
+                    <li>Design and develop software applications</li>
+                    <li>Test and debug programs</li>
+                    <li>Collaborate with other developers and stakeholders</li>
+                    <li>Maintain and update existing software</li>
+                    <li>Document development processes</li>
+                </ul>
+            </div>
+            
+            <div class="detail-section">
+                <h3 class="detail-section-title">Matching Interests</h3>
+                <div class="interests-list" id="detail-interests">
+                    <span class="interest-item">Technology</span>
+                    <span class="interest-item">Problem Solving</span>
+                    <span class="interest-item">Creativity</span>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="cancel-btn" id="close-career-detail">Close</button>
+                <button class="save-btn" id="save-from-detail">Save Career</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Notification -->
+    <div class="saved-notification" id="saved-notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Career saved to your profile!</span>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const editInterestsBtn = document.getElementById('edit-interests-btn');
+        const interestsModal = document.getElementById('interests-modal');
+        const closeModal = document.getElementById('close-modal');
+        const cancelInterests = document.getElementById('cancel-interests');
+        const saveInterests = document.getElementById('save-interests');
+        const interestOptions = document.querySelectorAll('.interest-option');
+        const userInterestsContainer = document.getElementById('user-interests-container');
+        const startAssessmentBtn = document.querySelector('.start-assessment-btn');
+        
+        // Career detail modal elements
+        const careerDetailModal = document.getElementById('career-detail-modal');
+        const closeCareerDetail = document.getElementById('close-career-detail');
+        const saveFromDetail = document.getElementById('save-from-detail');
+        const savedNotification = document.getElementById('saved-notification');
+        
+        // Get current user interests from the page
+        let currentInterests = [];
+        const interestTags = document.querySelectorAll('.interest-tag');
+        interestTags.forEach(tag => {
+            currentInterests.push(tag.textContent.trim());
+        });
+        
+        let selectedInterests = [...currentInterests];
+        
+        // Initialize modal with current selections
+        interestOptions.forEach(option => {
+            const interest = option.getAttribute('data-interest');
+            if (currentInterests.includes(interest)) {
+                option.classList.add('selected');
+            }
+            
+            option.addEventListener('click', () => {
+                option.classList.toggle('selected');
+                const interest = option.getAttribute('data-interest');
+                
+                if (option.classList.contains('selected')) {
+                    if (!selectedInterests.includes(interest)) {
+                        selectedInterests.push(interest);
+                    }
+                } else {
+                    selectedInterests = selectedInterests.filter(i => i !== interest);
+                }
+            });
+        });
+        
+        // Show modal
+        editInterestsBtn.addEventListener('click', () => {
+            interestsModal.style.display = 'flex';
+        });
+        
+        // Hide modal
+        function hideModal() {
+            interestsModal.style.display = 'none';
+        }
+        
+        closeModal.addEventListener('click', hideModal);
+        cancelInterests.addEventListener('click', hideModal);
+        
+        // Save interests
+        saveInterests.addEventListener('click', () => {
+            // Update UI
+            userInterestsContainer.innerHTML = '';
+            selectedInterests.forEach(interest => {
+                const tag = document.createElement('span');
+                tag.className = 'interest-tag';
+                tag.textContent = interest;
+                userInterestsContainer.appendChild(tag);
+            });
+            
+            // Send to server
+            fetch('/api/update-interests', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ interests: selectedInterests })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    // Refresh career recommendations
+                    return fetch('/api/get-career-recommendations', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        }
+                    });
+                } else {
+                    throw new Error('Failed to update interests');
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(careers => {
+                // Update career cards
+                const container = document.getElementById('career-cards-container');
+                container.innerHTML = '';
+                
+                careers.forEach(career => {
+                    const card = document.createElement('div');
+                    card.className = 'career-card';
+                    card.setAttribute('data-career-id', career.id);
+                    
+                    // Find matching interests
+                    const matchingInterests = career.interests.filter(interest => 
+                        selectedInterests.includes(interest)
+                    );
+                    
+                    card.innerHTML = `
+                        <div class="career-header">
+                            <h3 class="career-title">${career.title}</h3>
+                            <span class="match-badge">${career.match_score}% Match</span>
+                        </div>
+                        <div class="career-body">
+                            <p class="career-description">${career.description}</p>
+                            <div class="career-details">
+                                <div class="career-detail">
+                                    <span class="detail-label">Average Salary:</span>
+                                    <span class="detail-value">${career.salary}</span>
+                                </div>
+                                <div class="career-detail">
+                                    <span class="detail-label">Growth Outlook:</span>
+                                    <span class="detail-value">${career.growth}</span>
+                                </div>
+                                <div class="career-detail">
+                                    <span class="detail-label">Education Required:</span>
+                                    <span class="detail-value">${career.education}</span>
+                                </div>
+                            </div>
+                            
+                            ${matchingInterests.length > 0 ? `
+                            <div class="shared-interests">
+                                <div class="shared-interests-title">Matching Interests:</div>
+                                <div class="interests-list">
+                                    ${matchingInterests.map(interest => 
+                                        `<span class="interest-item">${interest}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            ` : ''}
+                            
+                            <div class="career-actions">
+                                <button class="career-btn primary-btn view-details-btn" data-career-id="${career.id}">View Details</button>
+                                <button class="career-btn secondary-btn save-career-btn" data-career-id="${career.id}">Save</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                // Reattach event listeners to new buttons
+                attachCareerButtonListeners();
+                
+                hideModal();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to update interests. Please try again.');
+            });
+        });
+        
+        // Start assessment button
+        startAssessmentBtn.addEventListener('click', () => {
+            alert('Career assessment feature will be implemented soon!');
+        });
+        
+        // Close modal if clicked outside
+        interestsModal.addEventListener('click', (e) => {
+            if (e.target === interestsModal) {
+                hideModal();
+            }
+        });
+        
+        // Career detail functions
+        function showCareerDetail(careerId) {
+            // In a real application, you would fetch this data from the server
+            // For this example, we'll use mock data based on the career ID
+            const careerData = getCareerDetailData(careerId);
+            
+            // Populate the modal with career data
+            document.getElementById('detail-career-title').textContent = careerData.title;
+            document.getElementById('detail-match-score').textContent = `${careerData.match_score}% Match`;
+            document.getElementById('detail-overview').textContent = careerData.description;
+            document.getElementById('detail-salary').textContent = careerData.salary;
+            document.getElementById('detail-growth').textContent = careerData.growth;
+            document.getElementById('detail-education').textContent = careerData.education;
+            
+            // Populate skills
+            const skillsList = document.getElementById('detail-skills');
+            skillsList.innerHTML = '';
+            careerData.skills.forEach(skill => {
+                const li = document.createElement('li');
+                li.textContent = skill;
+                skillsList.appendChild(li);
+            });
+            
+            // Populate responsibilities
+            const responsibilitiesList = document.getElementById('detail-responsibilities');
+            responsibilitiesList.innerHTML = '';
+            careerData.responsibilities.forEach(responsibility => {
+                const li = document.createElement('li');
+                li.textContent = responsibility;
+                responsibilitiesList.appendChild(li);
+            });
+            
+            // Populate matching interests
+            const interestsContainer = document.getElementById('detail-interests');
+            interestsContainer.innerHTML = '';
+            careerData.interests.forEach(interest => {
+                if (selectedInterests.includes(interest)) {
+                    const span = document.createElement('span');
+                    span.className = 'interest-item';
+                    span.textContent = interest;
+                    interestsContainer.appendChild(span);
+                }
+            });
+            
+            // Set the save button to remember which career we're viewing
+            saveFromDetail.setAttribute('data-career-id', careerId);
+            
+            // Show the modal
+            careerDetailModal.style.display = 'flex';
+        }
+        
+        function hideCareerDetailModal() {
+            careerDetailModal.style.display = 'none';
+        }
+        
+        closeCareerDetail.addEventListener('click', hideCareerDetailModal);
+        
+        careerDetailModal.addEventListener('click', (e) => {
+            if (e.target === careerDetailModal) {
+                hideCareerDetailModal();
+            }
+        });
+        
+        // Save career function
+        function saveCareer(careerId) {
+            // In a real application, you would send this to the server
+            // For this example, we'll just show a notification
+            
+            // Show notification
+            savedNotification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                savedNotification.classList.remove('show');
+            }, 3000);
+            
+            // You would typically send a request to the server here:
+            /*
+            fetch('/api/save-career', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ career_id: careerId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success notification
+                }
+            });
+            */
+        }
+        
+        // Attach event listeners to career buttons
+        function attachCareerButtonListeners() {
+            // View details buttons
+            document.querySelectorAll('.view-details-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const careerId = e.target.getAttribute('data-career-id');
+                    showCareerDetail(careerId);
+                });
+            });
+            
+            // Save career buttons
+            document.querySelectorAll('.save-career-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const careerId = e.target.getAttribute('data-career-id');
+                    saveCareer(careerId);
+                });
+            });
+        }
+        
+        // Save from detail modal
+        saveFromDetail.addEventListener('click', () => {
+            const careerId = saveFromDetail.getAttribute('data-career-id');
+            saveCareer(careerId);
+        });
+        
+        // Initialize career button listeners
+        attachCareerButtonListeners();
+        
+        // Mock data function for career details
+        function getCareerDetailData(careerId) {
+            // This is mock data - in a real application, you would fetch this from the server
+            const careerDetails = {
+                '1': {
+                    id: '1',
+                    title: 'Software Developer',
+                    match_score: 92,
+                    description: 'Software developers design, develop, and test software applications for various platforms and industries. They work across different sectors to create programs that meet user needs.',
+                    salary: '$107,510 per year (median)',
+                    growth: '22% growth (Much faster than average)',
+                    education: "Bachelor's degree in Computer Science or related field",
+                    skills: [
+                        'Programming languages (Java, Python, JavaScript, etc.)',
+                        'Problem-solving abilities',
+                        'Software development methodologies',
+                        'Database management',
+                        'Team collaboration',
+                        'Version control systems (Git)',
+                        'Debugging and testing'
+                    ],
+                    responsibilities: [
+                        'Design and develop software applications',
+                        'Test and debug programs',
+                        'Collaborate with other developers and stakeholders',
+                        'Maintain and update existing software',
+                        'Document development processes',
+                        'Participate in code reviews',
+                        'Stay updated with emerging technologies'
+                    ],
+                    interests: ['Technology', 'Problem Solving', 'Creativity', 'Analytics']
+                },
+                '2': {
+                    id: '2',
+                    title: 'Data Scientist',
+                    match_score: 88,
+                    description: 'Data scientists analyze and interpret complex data to help organizations make better decisions. They use statistical methods, machine learning, and analytics tools.',
+                    salary: '$122,840 per year (median)',
+                    growth: '31% growth (Much faster than average)',
+                    education: "Master's degree in Data Science, Computer Science, or Statistics",
+                    skills: [
+                        'Statistical analysis',
+                        'Machine learning',
+                        'Programming (Python, R, SQL)',
+                        'Data visualization',
+                        'Big data technologies',
+                        'Problem-solving skills',
+                        'Domain knowledge'
+                    ],
+                    responsibilities: [
+                        'Collect and analyze large datasets',
+                        'Develop machine learning models',
+                        'Create data visualizations and reports',
+                        'Communicate findings to stakeholders',
+                        'Clean and validate data',
+                        'Identify trends and patterns',
+                        'Collaborate with business teams'
+                    ],
+                    interests: ['Analytics', 'Mathematics', 'Research', 'Technology']
+                },
+                '3': {
+                    id: '3',
+                    title: 'UX Designer',
+                    match_score: 85,
+                    description: 'UX designers create meaningful and relevant experiences for users of digital products. They focus on the entire process of acquiring and integrating the product.',
+                    salary: '$93,000 per year (median)',
+                    growth: '13% growth (Faster than average)',
+                    education: "Bachelor's degree in Design, Computer Science, or related field",
+                    skills: [
+                        'User research',
+                        'Wireframing and prototyping',
+                        'UI design',
+                        'Usability testing',
+                        'Information architecture',
+                        'Interaction design',
+                        'Empathy and user advocacy'
+                    ],
+                    responsibilities: [
+                        'Conduct user research and testing',
+                        'Create user personas and scenarios',
+                        'Design wireframes and prototypes',
+                        'Collaborate with developers and product managers',
+                        'Iterate designs based on feedback',
+                        'Create style guides and design systems',
+                        'Advocate for user needs'
+                    ],
+                    interests: ['Design', 'Creativity', 'Psychology', 'Research']
+                }
+            };
+            
+            return careerDetails[careerId] || careerDetails['1'];
+        }
+    });
+</script>
+</body>
+</html>

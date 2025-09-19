@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - CareerPath AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .sidebar-logo span {
+            color: #4361ee;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 1rem;
+            color: white;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-email {
+            font-size: 0.8rem;
+            color: #cbd5e0;
+        }
+
+        .dashboard-container {
+    display: flex;
+    height: 100vh;           /* full screen height */
+    overflow: hidden;        /* prevent whole page scroll */
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #2d3748;
+    color: white;
+    padding: 1.5rem 0;
+    height: 100vh;           /* occupy full height */
+    position: sticky;        /* keep it fixed while scrolling */
+    top: 0;
+    flex-shrink: 0;          /* don’t shrink inside flex */
+    overflow-y: auto;        /* sidebar scrolls if too many items */
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.nav-item {
+    padding: 0.75rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.3s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background-color: #4a5568;
+    border-left: 4px solid #63b3ed;
+}
+
+.main-content {
+    flex: 1;
+    background-color: #f8f9fa;
+    padding: 2rem;
+    height: 100vh;           /* fill screen height */
+    overflow-y: auto;        /* only this scrolls */
+}
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .profile-header {
+            margin-bottom: 2rem;
+        }
+
+        .profile-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Profile Card Styles */
+        .profile-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            padding: 1.2rem 1.5rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .form-group {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .form-group:last-child {
+            border-bottom: none;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f9fafc;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4361ee;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+            background-color: white;
+        }
+
+        input:disabled {
+            background-color: #edf2f7;
+            color: #718096;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Skills Tags */
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .remove-skill {
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .remove-skill:hover {
+            color: #ff6b6b;
+        }
+
+        .add-skill {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .add-skill input {
+            flex: 1;
+        }
+
+        .add-skill button {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-skill button:hover {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+        }
+
+        /* Subject List */
+        .subject-list {
+            margin-bottom: 1rem;
+        }
+
+        .subject-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .subject-item input {
+            flex: 1;
+        }
+
+        .remove-subject {
+            color: #e53e3e;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.5rem;
+        }
+
+        .remove-subject:hover {
+            color: #c53030;
+        }
+
+        .add-subject {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .add-subject input {
+            flex: 1;
+        }
+
+        .add-subject button {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-subject button:hover {
+            background: linear-gradient(135deg, #38a169, #2f855a);
+        }
+
+        /* Save Button */
+        .profile-actions {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(66, 153, 225, 0.3);
+        }
+
+        .save-btn:hover {
+            background: linear-gradient(135deg, #3a56d4, #2d4ec2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+
+
+            
+            .subject-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .add-subject {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .profile-title {
+                font-size: 1.5rem;
+            }
+            
+            .card-title {
+                font-size: 1.1rem;
+            }
+            
+            .form-group {
+                padding: 1rem;
+            }
+            
+            .save-btn {
+                width: 100%;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .profile-card:nth-child(1) { animation-delay: 0.1s; }
+        .profile-card:nth-child(2) { animation-delay: 0.2s; }
+        .profile-card:nth-child(3) { animation-delay: 0.3s; }
+        .profile-card:nth-child(4) { animation-delay: 0.4s; }
+        .profile-card:nth-child(5) { animation-delay: 0.5s; }
+        .profile-card:nth-child(6) { animation-delay: 0.6s; }
+        .profile-card:nth-child(7) { animation-delay: 0.7s; }
+        .profile-card:nth-child(8) { animation-delay: 0.8s; }
+        .profile-card:nth-child(9) { animation-delay: 0.9s; }
+        .profile-card:nth-child(10) { animation-delay: 1s; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <!-- Sidebar kept as it is -->
+            <div class="sidebar-header">
+                <div class="sidebar-logo">CareerPath<span>AI</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.name[0] }}</div>
+                    <div>
+                        <div class="user-name">{{ user.name }}</div>
+                        <div class="user-email">{{ session.user }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{{ url_for('profile') }}" class="nav-item active"><i class="fas fa-user"></i> Profile</a>
+                <a href="{{ url_for('career_recommendations') }}" class="nav-item"><i class="fas fa-brain"></i> Career Recommendations</a>
+                <a href="{{ url_for('education_guidance') }}" class="nav-item"><i class="fas fa-graduation-cap"></i> Education Guidance</a>
+                <a href="{{ url_for('skill_gap') }}" class="nav-item"><i class="fas fa-road"></i> Skill Gap Analysis</a>
+                <a href="{{ url_for('college_finder') }}" class="nav-item"><i class="fas fa-search"></i> College Finder</a>
+                <a href="{{ url_for('ai_speaker') }}" class="nav-item"><i class="fas fa-robot"></i> AI Assistant</a>
+                <a href="{{ url_for('logout') }}" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="profile-header">
+                <h1 class="profile-title">Profile Settings</h1>
+            </div>
+            
+            <form method="POST">
+                <!-- Existing Personal Information -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Personal Information</h2></div>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" value="{{ user.name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ session.user }}" disabled>
+                    </div>
+                </div>
+
+                <!-- Existing Career Profile -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Career Profile</h2></div>
+                    <div class="form-group">
+                        <label for="education_level">Education Level</label>
+                        <select id="education_level" name="education_level">
+                            <option value="">Select your education level</option>
+                            <option value="High School" {% if user.profile.education_level == 'High School' %}selected{% endif %}>High School</option>
+                            <option value="Associate" {% if user.profile.education_level == 'Associate' %}selected{% endif %}>Associate Degree</option>
+                            <option value="Bachelor" {% if user.profile.education_level == 'Bachelor' %}selected{% endif %}>Bachelor's Degree</option>
+                            <option value="Master" {% if user.profile.education_level == 'Master' %}selected{% endif %}>Master's Degree</option>
+                            <option value="Doctorate" {% if user.profile.education_level == 'Doctorate' %}selected{% endif %}>Doctorate</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- NEW: Academic & Background -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Academic & Background</h2></div>
+                    <div class="form-group">
+                        <label for="twelve_background">12th Background</label>
+                        <input type="text" id="twelve_background" name="twelve_background" placeholder="e.g., Science, Commerce, Arts">
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="10" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="academic_score">Academic Score (%)</label>
+                        <input type="number" id="academic_score" name="academic_score" placeholder="e.g., 85">
+                    </div>
+                    <div class="form-group">
+                        <label for="user_status">Status</label>
+                        <select id="user_status" name="user_status">
+                            <option value="">Select status</option>
+                            <option value="fresher">Fresher</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- NEW: Preferences -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Preferences</h2></div>
+                    <div class="form-group">
+                        <label for="preferred_location">Preferred College Location</label>
+                        <input type="text" id="preferred_location" name="preferred_location" placeholder="e.g., Delhi, Mumbai">
+                    </div>
+                    <div class="form-group">
+                        <label for="preferred_language">Preferred Language</label>
+                        <input type="text" id="preferred_language" name="preferred_language" placeholder="e.g., English, Hindi">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest_sector">Interest Sector (e.g., Coding, Designing)</label>
+                        <input type="text" id="interest_sector" name="interest_sector">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest_subject">Interest Subject</label>
+                        <input type="text" id="interest_subject" name="interest_subject" placeholder="e.g., Mathematics, Biology">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest_field">Interest Field (e.g., Health Science, Engineering, Art, Law)</label>
+                        <input type="text" id="interest_field" name="interest_field">
+                    </div>
+                </div>
+
+                <!-- NEW: Skills & Gap -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Skill Gap</h2></div>
+                    <div class="form-group">
+                        <label for="skill_gap">Skill Gap (if any)</label>
+                        <textarea id="skill_gap" name="skill_gap" placeholder="Describe skills you want to improve"></textarea>
+                    </div>
+                </div>
+
+                <!-- Existing Skills Section -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Skills</h2></div>
+                    <div class="form-group">
+                        <label>Your Skills</label>
+                        <div class="skills-tags" id="skills-container">
+                            {% for skill in user.profile.skills %}
+                                {% if skill %}
+                                <div class="skill-tag">{{ skill }} <i class="fas fa-times remove-skill"></i></div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <input type="hidden" id="skills" name="skills" value="{{ ','.join(user.profile.skills) }}">
+                        <div class="add-skill">
+                            <input type="text" id="new-skill" placeholder="Add a skill">
+                            <button type="button" id="add-skill-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Existing Interests -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Interests</h2></div>
+                    <div class="form-group">
+                        <label for="interests">Your Interests (comma separated)</label>
+                        <textarea id="interests" name="interests">{{ ', '.join(user.profile.interests) }}</textarea>
+                    </div>
+                </div>
+
+                <!-- NEW: Budget -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Budget</h2></div>
+                    <div class="form-group">
+                        <label for="budget">Budget (in INR)</label>
+                        <input type="number" id="budget" name="budget" placeholder="e.g., 300000">
+                    </div>
+                </div>
+
+                <!-- Interest Subjects & Marks -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Interest Subjects & Marks</h2></div>
+                    <div class="form-group">
+                        <label>Subjects</label>
+                        <div class="subject-list" id="subject-list">
+                            {% for subj in user.profile.interest_subjects %}
+                                <div class="subject-item">
+                                    <input type="text" name="subjects[]" value="{{ subj.name }}" placeholder="Subject">
+                                    <input type="number" name="marks[]" value="{{ subj.marks }}" placeholder="Marks">
+                                    <i class="fas fa-times remove-subject"></i>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="add-subject">
+                            <input type="text" id="new-subject" placeholder="Subject">
+                            <input type="number" id="new-mark" placeholder="Marks">
+                            <button type="button" id="add-subject-btn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Additional Notes -->
+                <div class="profile-card">
+                    <div class="card-header"><h2 class="card-title">Additional Information</h2></div>
+                    <div class="form-group">
+                        <label for="extra_notes">Other Details</label>
+                        <textarea id="extra_notes" name="extra_notes" placeholder="Add any additional information here"></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="profile-actions">
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Skills functionality
+        document.getElementById('add-skill-btn').addEventListener('click', function() {
+            const newSkillInput = document.getElementById('new-skill');
+            const skill = newSkillInput.value.trim();
+            if (skill) {
+                const skillsContainer = document.getElementById('skills-container');
+                const skillTag = document.createElement('div');
+                skillTag.className = 'skill-tag';
+                skillTag.innerHTML = `${skill} <i class="fas fa-times remove-skill"></i>`;
+                skillsContainer.appendChild(skillTag);
+                updateSkillsInput();
+                newSkillInput.value = '';
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-skill')) {
+                e.target.parentElement.remove();
+                updateSkillsInput();
+            }
+        });
+
+        function updateSkillsInput() {
+            const skills = Array.from(document.querySelectorAll('.skill-tag'))
+                .map(tag => tag.textContent.replace('×', '').trim());
+            document.getElementById('skills').value = skills.join(',');
+        }
+
+        // Subjects functionality
+        document.getElementById('add-subject-btn').addEventListener('click', function() {
+            const subjectInput = document.getElementById('new-subject');
+            const markInput = document.getElementById('new-mark');
+            const subject = subjectInput.value.trim();
+            const mark = markInput.value.trim();
+            
+            if (subject && mark) {
+                const subjectList = document.getElementById('subject-list');
+                const subjectItem = document.createElement('div');
+                subjectItem.className = 'subject-item';
+                subjectItem.innerHTML = `
+                    <input type="text" name="subjects[]" value="${subject}" placeholder="Subject">
+                    <input type="number" name="marks[]" value="${mark}" placeholder="Marks">
+                    <i class="fas fa-times remove-subject"></i>
+                `;
+                subjectList.appendChild(subjectItem);
+                
+                // Clear inputs
+                subjectInput.value = '';
+                markInput.value = '';
+                
+                // Add event listener to new remove button
+                const removeBtn = subjectItem.querySelector('.remove-subject');
+                removeBtn.addEventListener('click', function() {
+                    subjectItem.remove();
+                });
+            }
+        });
+
+        // Add event listeners to existing remove buttons
+        document.querySelectorAll('.remove-subject').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.parentElement.remove();
+            });
+        });
+    </script>
+</body>
+</html>

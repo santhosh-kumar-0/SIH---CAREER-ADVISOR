@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Finder - CareerPath AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: #2d3748;
+            color: white;
+            padding: 1.5rem 0;
+        }
+        
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #4a5568;
+        }
+        
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #4361ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+        
+        .user-name {
+            font-weight: 600;
+        }
+        
+        .user-email {
+            font-size: 0.8rem;
+            color: #cbd5e0;
+        }
+        
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+        
+        .nav-item {
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background-color: #4a5568;
+            color: white;
+        }
+        
+        .nav-item i {
+            margin-right: 0.8rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .search-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .search-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            grid-column: 1 / -1;
+            justify-self: start;
+        }
+        
+        .search-btn:hover {
+            background-color: #3a56d4;
+        }
+        
+        .search-btn:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #4361ee;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .location-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background-color: #f1f8ff;
+            border-radius: 8px;
+        }
+        
+        .location-btn {
+            background-color: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.9rem 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .location-status {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+        
+        .results-section {
+            margin-bottom: 2rem;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .results-count {
+            color: #4a5568;
+        }
+        
+        .sort-select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+        }
+        
+        .college-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .college-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .college-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #4361ee, #3a56d4);
+            color: white;
+            position: relative;
+        }
+        
+        .college-rank {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: white;
+            color: #4361ee;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .college-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .college-location {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .college-distance {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+        
+        .college-body {
+            padding: 1.5rem;
+        }
+        
+        .college-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .college-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: #2d3748;
+        }
+        
+        .college-specializations {
+            margin-bottom: 1.5rem;
+        }
+        
+        .specializations-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .specializations-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .specialization-tag {
+            background-color: #edf2f7;
+            color: #2d3748;
+            padding: 0.3rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .college-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .college-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .primary-btn {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+        }
+        
+        .primary-btn:hover {
+            background-color: #3a56d4;
+        }
+        
+        .secondary-btn {
+            background-color: transparent;
+            color: #4361ee;
+            border: 1px solid #4361ee;
+        }
+        
+        .secondary-btn:hover {
+            background-color: #f7fafc;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+        }
+        
+        .loading-spinner-large {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4361ee;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        .error-message {
+            background-color: #fed7d7;
+            color: #c53030;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #4a5568;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #cbd5e0;
+        }
+        
+        .manual-location-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .manual-location-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .manual-location-input button {
+            background-color: #4361ee;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+        }
+        
+        .course-match {
+            background-color: #e6f7ff;
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .course-match strong {
+            color: #1890ff;
+        }
+        
+        .compare-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .compare-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .compare-table th, .compare-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .compare-table th {
+            background-color: #f7fafc;
+            font-weight: 600;
+        }
+        
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 968px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1rem 0;
+            }
+            
+            .sidebar-nav {
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+            }
+            
+            .nav-item {
+                padding: 0.8rem 1rem;
+                white-space: nowrap;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .college-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .compare-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">CareerPath<span>AI</span></div>
+                <div class="user-info">
+                    <div class="user-avatar">{{ user.name[0] if user.name else 'U' }}</div>
+                    <div>
+                        <div class="user-name">{{ user.name if user.name else 'User' }}</div>
+                        <div class="user-email">{{ session.user if session.user else 'user@example.com' }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="{{ url_for('profile') }}" class="nav-item">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="{{ url_for('career_recommendations') }}" class="nav-item">
+                    <i class="fas fa-brain"></i> Career Recommendations
+                </a>
+                <a href="{{ url_for('education_guidance') }}" class="nav-item">
+                    <i class="fas fa-graduation-cap"></i> Education Guidance
+                </a>
+                <a href="{{ url_for('skill_gap') }}" class="nav-item">
+                    <i class="fas fa-road"></i> Skill Gap Analysis
+                </a>
+                <a href="{{ url_for('college_finder') }}" class="nav-item active">
+                    <i class="fas fa-search"></i> College Finder
+                </a>
+                <a href="{{ url_for('ai_speaker') }}" class="nav-item">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a>
+                <a href="{{ url_for('logout') }}" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">College Finder</h1>
+            </div>
+            
+            <div class="search-section">
+                <h2 class="section-title">Find Your Perfect College</h2>
+                
+                <div class="location-section">
+                    <button class="location-btn" id="get-location-btn">
+                        <i class="fas fa-location-arrow"></i> Use My Location
+                    </button>
+                    <span class="location-status" id="location-status">Location not set</span>
+                </div>
+                
+                <div id="manual-location" style="display: none; margin-bottom: 1rem;">
+                    <p style="margin-bottom: 0.5rem;">Or enter your location manually:</p>
+                    <div class="manual-location-input">
+                        <input type="text" id="manual-location-input" placeholder="Enter city, state, or country">
+                        <button id="set-manual-location">Set Location</button>
+                    </div>
+                </div>
+                
+                <form class="search-form" id="college-search-form">
+                    <div class="form-group">
+                        <label class="form-label">Course/Program</label>
+                        <input type="text" class="form-input" id="course-input" placeholder="e.g., Computer Science, Business">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <select class="form-select" id="location-input">
+                            <option value="">Select a location</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Coimbatore">Coimbatore</option>
+                            <option value="Salem">Salem</option>
+                            <option value="Tirupur">Tirupur</option>
+                            <option value="Palani">Palani</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Degree Level</label>
+                        <select class="form-select" id="degree-level">
+                            <option value="">Any Level</option>
+                            <option value="associate">Associate</option>
+                            <option value="bachelor">Bachelor's</option>
+                            <option value="master">Master's</option>
+                            <option value="doctorate">Doctorate</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="search-btn" id="search-btn">
+                        <span id="search-text">Search Colleges</span>
+                        <span id="search-loading" class="loading-spinner" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2 class="section-title">Search Results</h2>
+                    <div class="results-count" id="results-count">0 colleges found</div>
+                </div>
+                <div id="results-container">
+                    <!-- Results will be displayed here -->
+                </div>
+            </div>
+            
+            <div class="no-results" id="no-results">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>No colleges found yet</h3>
+                <p>Use the search form above to find colleges matching your criteria</p>
+            </div>
+            
+            <div class="compare-section" id="compare-section" style="display: none;">
+                <div class="compare-header">
+                    <h2 class="section-title">Compare Colleges</h2>
+                    <div class="compare-actions">
+                        <select class="sort-select" id="compare-sort">
+                            <option value="rank">Sort by Rank</option>
+                            <option value="tuition">Sort by Tuition</option>
+                            <option value="acceptance">Sort by Acceptance Rate</option>
+                        </select>
+                        <button class="college-btn primary-btn" id="clear-compare">Clear All</button>
+                    </div>
+                </div>
+                <table class="compare-table" id="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Criteria</th>
+                            <!-- College names will be dynamically inserted here -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Comparison data will be dynamically inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchForm = document.getElementById('college-search-form');
+            const getLocationBtn = document.getElementById('get-location-btn');
+            const setManualLocationBtn = document.getElementById('set-manual-location');
+            const locationStatus = document.getElementById('location-status');
+            const locationInput = document.getElementById('location-input');
+            const manualLocationInput = document.getElementById('manual-location-input');
+            const resultsContainer = document.getElementById('results-container');
+            const resultsCount = document.getElementById('results-count');
+            const noResults = document.getElementById('no-results');
+            const manualLocationSection = document.getElementById('manual-location');
+            const searchBtn = document.getElementById('search-btn');
+            const searchText = document.getElementById('search-text');
+            const searchLoading = document.getElementById('search-loading');
+            const resultsSection = document.getElementById('results-section');
+            const compareSection = document.getElementById('compare-section');
+            const compareTable = document.getElementById('compare-table');
+            const clearCompareBtn = document.getElementById('clear-compare');
+            
+            let userLocation = null;
+            let comparedColleges = [];
+            
+            // Sample college data for Tamil Nadu cities
+            const collegeData = {
+                "Chennai": [
+                    {
+                        id: 1,
+                        name: "Indian Institute of Technology Madras",
+                        location: "Chennai, Tamil Nadu",
+                        rating: 4.8,
+                        tuition: 200000,
+                        acceptance_rate: 2,
+                        website: "https://www.iitm.ac.in/",
+                        phone: "+91-44-2257-8280",
+                        specializations: ["Computer Science", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering", "Chemical Engineering"]
+                    },
+                    {
+                        id: 2,
+                        name: "Anna University",
+                        location: "Chennai, Tamil Nadu",
+                        rating: 4.5,
+                        tuition: 100000,
+                        acceptance_rate: 15,
+                        website: "https://www.annauniv.edu/",
+                        phone: "+91-44-2235-8281",
+                        specializations: ["Information Technology", "Electronics and Communication", "Automobile Engineering", "Aerospace Engineering", "Architecture"]
+                    },
+                    {
+                        id: 3,
+                        name: "Loyola College",
+                        location: "Chennai, Tamil Nadu",
+                        rating: 4.4,
+                        tuition: 75000,
+                        acceptance_rate: 20,
+                        website: "https://www.loyolacollege.edu/",
+                        phone: "+91-44-2817-8200",
+                        specializations: ["Commerce", "Business Administration", "Computer Applications", "Economics", "English Literature"]
+                    }
+                ],
+                "Coimbatore": [
+                    {
+                        id: 4,
+                        name: "Amrita Vishwa Vidyapeetham",
+                        location: "Coimbatore, Tamil Nadu",
+                        rating: 4.6,
+                        tuition: 180000,
+                        acceptance_rate: 10,
+                        website: "https://www.amrita.edu/",
+                        phone: "+91-422-268-5000",
+                        specializations: ["Computer Science", "Electronics Engineering", "Biotechnology", "Business Administration", "Medicine"]
+                    },
+                    {
+                        id: 5,
+                        name: "PSG College of Technology",
+                        location: "Coimbatore, Tamil Nadu",
+                        rating: 4.5,
+                        tuition: 120000,
+                        acceptance_rate: 12,
+                        website: "https://www.psgtech.edu/",
+                        phone: "+91-422-257-2177",
+                        specializations: ["Production Engineering", "Textile Technology", "Information Technology", "Fashion Design", "Automobile Engineering"]
+                    },
+                    {
+                        id: 6,
+                        name: "Sri Krishna College of Engineering and Technology",
+                        location: "Coimbatore, Tamil Nadu",
+                        rating: 4.2,
+                        tuition: 90000,
+                        acceptance_rate: 25,
+                        website: "https://www.skcet.ac.in/",
+                        phone: "+91-422-267-8001",
+                        specializations: ["Artificial Intelligence", "Data Science", "Cyber Security", "Internet of Things", "Robotics"]
+                    }
+                ],
+                "Salem": [
+                    {
+                        id: 7,
+                        name: "Government College of Engineering",
+                        location: "Salem, Tamil Nadu",
+                        rating: 4.1,
+                        tuition: 50000,
+                        acceptance_rate: 18,
+                        website: "https://www.gcesalem.edu.in/",
+                        phone: "+91-427-234-5001",
+                        specializations: ["Civil Engineering", "Mechanical Engineering", "Electrical Engineering", "Electronics Engineering", "Computer Science"]
+                    },
+                    {
+                        id: 8,
+                        name: "Periyar University",
+                        location: "Salem, Tamil Nadu",
+                        rating: 4.0,
+                        tuition: 40000,
+                        acceptance_rate: 30,
+                        website: "https://www.periyaruniversity.ac.in/",
+                        phone: "+91-427-234-5766",
+                        specializations: ["Biotechnology", "Biochemistry", "Microbiology", "Chemistry", "Physics"]
+                    }
+                ],
+                "Tirupur": [
+                    {
+                        id: 9,
+                        name: "Kumaraguru College of Technology",
+                        location: "Tirupur, Tamil Nadu",
+                        rating: 4.3,
+                        tuition: 110000,
+                        acceptance_rate: 15,
+                        website: "https://www.kct.ac.in/",
+                        phone: "+91-421-266-9401",
+                        specializations: ["Textile Technology", "Fashion Technology", "Apparel Engineering", "Computer Science", "Information Technology"]
+                    },
+                    {
+                        id: 10,
+                        name: "Sree Sakthi Engineering College",
+                        location: "Tirupur, Tamil Nadu",
+                        rating: 3.9,
+                        tuition: 60000,
+                        acceptance_rate: 35,
+                        website: "https://www.sreesakthiengg.ac.in/",
+                        phone: "+91-421-227-2277",
+                        specializations: ["Electronics Engineering", "Electrical Engineering", "Mechanical Engineering", "Civil Engineering", "Computer Science"]
+                    }
+                ],
+                "Palani": [
+                    {
+                        id: 11,
+                        name: "P.T.R. College of Engineering and Technology",
+                        location: "Palani, Tamil Nadu",
+                        rating: 3.8,
+                        tuition: 55000,
+                        acceptance_rate: 40,
+                        website: "https://www.ptrcet.com/",
+                        phone: "+91-4545-241-241",
+                        specializations: ["Computer Science", "Information Technology", "Electronics Engineering", "Electrical Engineering", "Mechanical Engineering"]
+                    },
+                    {
+                        id: 12,
+                        name: "Sri Vidya College of Engineering and Technology",
+                        location: "Palani, Tamil Nadu",
+                        rating: 3.7,
+                        tuition: 50000,
+                        acceptance_rate: 45,
+                        website: "https://www.srividya.ac.in/",
+                        phone: "+91-4545-245-245",
+                        specializations: ["Civil Engineering", "Mechanical Engineering", "Computer Applications", "Business Administration", "Commerce"]
+                    }
+                ]
+            };
+            
+            // Show manual location input if geolocation fails
+            function showManualLocationOption() {
+                manualLocationSection.style.display = 'block';
+            }
+            
+            // Get user location
+            getLocationBtn.addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    locationStatus.textContent = 'Getting location...';
+                    getLocationBtn.disabled = true;
+                    
+                    navigator.geolocation.getCurrentPosition(
+                        function(position) {
+                            userLocation = {
+                                latitude: position.coords.latitude,
+                                longitude: position.coords.longitude
+                            };
+                            locationStatus.textContent = 'Location found!';
+                            getLocationBtn.disabled = false;
+                            getLocationBtn.style.backgroundColor = '#48bb78';
+                            
+                            // Use a free geocoding service since Google Maps API might not be available
+                            fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${userLocation.latitude}&longitude=${userLocation.longitude}&localityLanguage=en`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    const locationName = data.city || data.principalSubdivision || data.countryName;
+                                    // Try to match with our available locations
+                                    const availableLocations = Array.from(locationInput.options).map(opt => opt.value);
+                                    if (availableLocations.includes(locationName)) {
+                                        locationInput.value = locationName;
+                                    } else {
+                                        // Find the closest match
+                                        for (const option of locationInput.options) {
+                                            if (locationName.includes(option.value) || option.value.includes(locationName)) {
+                                                locationInput.value = option.value;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error getting location name:', error);
+                                });
+                        },
+                        function(error) {
+                            console.error('Error getting location:', error);
+                            locationStatus.textContent = 'Location access denied';
+                            getLocationBtn.disabled = false;
+                            showManualLocationOption();
+                            
+                            if (error.code === error.PERMISSION_DENIED) {
+                                alert('Please enable location access to find nearby colleges or enter your location manually.');
+                            }
+                        }
+                    );
+                } else {
+                    locationStatus.textContent = 'Geolocation not supported';
+                    showManualLocationOption();
+                }
+            });
+            
+            // Set manual location
+            setManualLocationBtn.addEventListener('click', function() {
+                const manualLocation = manualLocationInput.value.trim();
+                if (manualLocation) {
+                    // Try to match with our available locations
+                    const availableLocations = Array.from(locationInput.options).map(opt => opt.value);
+                    if (availableLocations.includes(manualLocation)) {
+                        locationInput.value = manualLocation;
+                    } else {
+                        // Find the closest match
+                        for (const option of locationInput.options) {
+                            if (manualLocation.includes(option.value) || option.value.includes(manualLocation)) {
+                                locationInput.value = option.value;
+                                break;
+                            }
+                        }
+                    }
+                    userLocation = { manual: true, location: manualLocation };
+                    locationStatus.textContent = 'Manual location set!';
+                }
+            });
+            
+            // Search form submission
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const course = document.getElementById('course-input').value;
+                const location = document.getElementById('location-input').value;
+                const degreeLevel = document.getElementById('degree-level').value;
+                
+                if (!location) {
+                    alert('Please select a location first.');
+                    return;
+                }
+                
+                // Show loading state
+                searchText.style.display = 'none';
+                searchLoading.style.display = 'inline-block';
+                searchBtn.disabled = true;
+                resultsContainer.innerHTML = `
+                    <div class="loading">
+                        <div class="loading-spinner-large"></div>
+                        <p>Searching for colleges...</p>
+                    </div>
+                `;
+                resultsSection.style.display = 'block';
+                noResults.style.display = 'none';
+                
+                // Simulate API call with timeout
+                setTimeout(() => {
+                    // Hide loading state
+                    searchText.style.display = 'inline-block';
+                    searchLoading.style.display = 'none';
+                    searchBtn.disabled = false;
+                    
+                    // Get colleges for the selected location
+                    let colleges = collegeData[location] || [];
+                    
+                    // Filter by course if specified
+                    if (course) {
+                        colleges = colleges.filter(college => 
+                            college.specializations.some(spec => 
+                                spec.toLowerCase().includes(course.toLowerCase())
+                            )
+                        );
+                    }
+                    
+                    // Add distance information if user location is available
+                    if (userLocation && userLocation.latitude) {
+                        colleges.forEach(college => {
+                            // Generate a random distance for demonstration
+                            college.distance = (Math.random() * 50 + 5).toFixed(1);
+                        });
+                        
+                        // Sort by distance
+                        colleges.sort((a, b) => a.distance - b.distance);
+                    }
+                    
+                    // Display results
+                    displayResults(colleges, course);
+                }, 1500);
+            });
+            
+            // Display search results
+            function displayResults(colleges, courseFilter) {
+                resultsCount.textContent = `${colleges.length} colleges found`;
+                
+                if (colleges.length === 0) {
+                    noResults.style.display = 'block';
+                    resultsContainer.innerHTML = '';
+                    resultsSection.style.display = 'none';
+                    return;
+                }
+                
+                noResults.style.display = 'none';
+                resultsSection.style.display = 'block';
+                
+                // Add ranking to colleges
+                colleges.forEach((college, index) => {
+                    college.ranking = index + 1;
+                });
+                
+                const collegesHTML = colleges.map(college => {
+                    const hasDistance = college.hasOwnProperty('distance');
+                    
+                    // Find matching courses
+                    const matchingCourses = courseFilter ? 
+                        college.specializations.filter(spec => 
+                            spec.toLowerCase().includes(courseFilter.toLowerCase())
+                        ) : [];
+                    
+                    return `
+                        <div class="college-card" data-college-id="${college.id}">
+                            <div class="college-header">
+                                <div class="college-rank">#${college.ranking}</div>
+                                <h3 class="college-title">${college.name || 'Unknown College'}</h3>
+                                <p class="college-location">${college.location || 'Location not specified'}</p>
+                                ${hasDistance ? `<span class="college-distance">${college.distance} km away</span>` : ''}
+                            </div>
+                            <div class="college-body">
+                                <div class="college-details">
+                                    ${college.rating ? `
+                                    <div class="college-detail">
+                                        <span class="detail-label">Rating:</span>
+                                        <span class="detail-value">${college.rating}/5</span>
+                                    </div>
+                                    ` : ''}
+                                    ${college.tuition ? `
+                                    <div class="college-detail">
+                                        <span class="detail-label">Tuition:</span>
+                                        <span class="detail-value">₹${college.tuition.toLocaleString()}/year</span>
+                                    </div>
+                                    ` : ''}
+                                    ${college.acceptance_rate ? `
+                                    <div class="college-detail">
+                                        <span class="detail-label">Acceptance Rate:</span>
+                                        <span class="detail-value">${college.acceptance_rate}%</span>
+                                    </div>
+                                    ` : ''}
+                                    ${college.website ? `
+                                    <div class="college-detail">
+                                        <span class="detail-label">Website:</span>
+                                        <span class="detail-value"><a href="${college.website}" target="_blank">Visit</a></span>
+                                    </div>
+                                    ` : ''}
+                                    ${college.phone ? `
+                                    <div class="college-detail">
+                                        <span class="detail-label">Phone:</span>
+                                        <span class="detail-value">${college.phone}</span>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                                
+                                ${matchingCourses.length > 0 ? `
+                                <div class="course-match">
+                                    <strong>Matching Courses:</strong> ${matchingCourses.join(', ')}
+                                </div>
+                                ` : ''}
+                                
+                                ${college.specializations && college.specializations.length > 0 ? `
+                                <div class="college-specializations">
+                                    <div class="specializations-title">Available Courses:</div>
+                                    <div class="specializations-list">
+                                        ${college.specializations.map(spec => {
+                                            return `<span class="specialization-tag">${spec}</span>`;
+                                        }).join('')}
+                                    </div>
+                                </div>
+                                ` : ''}
+                                
+                                <div class="college-actions">
+                                    ${college.website ? `
+                                    <a href="${college.website}" target="_blank" class="college-btn primary-btn">Visit Website</a>
+                                    ` : ''}
+                                    <button class="college-btn secondary-btn add-to-compare">Add to Compare</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                resultsContainer.innerHTML = `<div class="college-cards">${collegesHTML}</div>`;
+                
+                // Add event listeners for compare buttons
+                document.querySelectorAll('.add-to-compare').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const collegeCard = this.closest('.college-card');
+                        const collegeId = parseInt(collegeCard.dataset.collegeId);
+                        
+                        // Find the college data
+                        const location = document.getElementById('location-input').value;
+                        const colleges = collegeData[location] || [];
+                        const college = colleges.find(c => c.id === collegeId);
+                        
+                        if (college) {
+                            addToCompare(college);
+                        }
+                    });
+                });
+            }
+            
+            // Add college to comparison
+            function addToCompare(college) {
+                if (!comparedColleges.some(c => c.id === college.id)) {
+                    comparedColleges.push(college);
+                    updateCompareTable();
+                }
+            }
+            
+            // Update comparison table
+            function updateCompareTable() {
+                if (comparedColleges.length === 0) {
+                    compareSection.style.display = 'none';
+                    return;
+                }
+                
+                compareSection.style.display = 'block';
+                
+                // Clear table
+                compareTable.innerHTML = '';
+                
+                // Create header
+                const headerRow = document.createElement('tr');
+                headerRow.innerHTML = '<th>Criteria</th>';
+                
+                comparedColleges.forEach(college => {
+                    headerRow.innerHTML += `<th>${college.name}</th>`;
+                });
+                
+                compareTable.appendChild(headerRow);
+                
+                // Add comparison rows
+                const criteria = [
+                    { label: 'Tuition (per year)', getValue: c => c.tuition ? `₹${c.tuition.toLocaleString()}` : 'N/A' },
+                    { label: 'Acceptance Rate', getValue: c => c.acceptance_rate ? `${c.acceptance_rate}%` : 'N/A' },
+                    { label: 'Location', getValue: c => c.location || 'N/A' },
+                    { label: 'Specializations', getValue: c => c.specializations ? c.specializations.join(', ') : 'N/A' }
+                ];
+                
+                criteria.forEach(criterion => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td>${criterion.label}</td>`;
+                    
+                    comparedColleges.forEach(college => {
+                        row.innerHTML += `<td>${criterion.getValue(college)}</td>`;
+                    });
+                    
+                    compareTable.appendChild(row);
+                });
+            }
+            
+            // Clear comparison
+            clearCompareBtn.addEventListener('click', () => {
+                comparedColleges = [];
+                updateCompareTable();
+            });
+        });
+    </script>
+</body>
+</html>
